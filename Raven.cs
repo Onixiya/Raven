@@ -92,11 +92,11 @@ namespace Raven{
             display.display=raven.display;
             display.positionOffset=new(0,0,190);
             ravenBehav.RemoveModel<AttackModel>();
-            ravenBehav.Add(new RangeSupportModel(Name+"Range",true,1,0.15f,0,BuffName,null,false,BuffName,BuffName));
+            ravenBehav.Add(new RangeSupportModel(Name+"Range",true,1,0.15f,0,BuffName,null,false,false,BuffName,BuffName));
             ravenBehav.Add(new VisibilitySupportModel(Name+"Visibility",true,Name+"-VisibilityBuff",false,null,null,null));
             ravenBehav.Add(SelectedSoundModel.Clone());
             raven.behaviors=ravenBehav.ToArray();
-            SetSounds(raven,Name+"-",true,true,true,false);
+            SetSounds(raven,Name+"-",true,true,true,false,false);
             return raven;
         }
         public TowerModel Seeker(){
@@ -220,7 +220,7 @@ namespace Raven{
             proj.behaviors=projBehav.ToArray();
             ravenBehav.Add(irradiate);
             raven.behaviors=ravenBehav.ToArray();
-            SetSounds(raven,Name+"-ScienceVessel",true,true,true,false);
+            SetSounds(raven,Name+"-ScienceVessel",true,true,true,false,false);
             return raven;
         }
         public override void Attack(Weapon weapon){
